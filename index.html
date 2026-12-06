@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Dra. Fernanda Aranda — Cirurgiã-Dentista em Maceió | CRO/AL 6396</title>
+  <meta name="description" content="Dra. Fernanda Aranda (CRO/AL 6396). Odontologia com conversa antes do motor no Centenário Office, Farol, Maceió. Clínica Geral, Cirurgia Oral Menor e Implantodontia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#F7F4EE',
+            sand: '#EFE9DF',
+            stone: '#E4DDD1',
+            ink: '#1C1917',
+            obsidian: '#0D0C0B',
+            muted: '#5E5650',
+            burgundy: '#6E2431',
+            burgundyDark: '#541A24'
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F7F4EE;
+      color: #1C1917;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .hairline {
+      border-color: rgba(28, 25, 23, 0.12);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .leaflet-container {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #EAE4DA;
+      z-index: 10;
+    }
+    .custom-pin {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px 9999px 9999px 0;
+      background: #6E2431;
+      border: 3px solid #F7F4EE;
+      transform: rotate(-45deg);
+      box-shadow: 0 8px 18px rgba(28, 25, 23, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .custom-pin::after {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #F7F4EE;
+    }
+    .chip-active {
+      background-color: #1C1917;
+      color: #F7F4EE;
+      border-color: #1C1917;
+    }
+    .modal-backdrop {
+      background-color: rgba(28, 25, 23, 0.62);
+      backdrop-filter: blur(5px);
+    }
+    .dock-item-active {
+      color: #6E2431;
+    }
+    /* Apple-style range scrubber (touch-friendly) */
+    input[type="range"].apple-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(247, 244, 238, 0.18);
+      height: 5px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].apple-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background: #F7F4EE;
+      box-shadow: 0 0 0 5px rgba(247, 244, 238, 0.18), 0 2px 10px rgba(0,0,0,0.5);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].apple-scrubber::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-ink antialiased selection:bg-burgundy/15 selection:text-burgundy">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-3 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex flex-col leading-tight group min-w-0">
+        <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-ink group-hover:text-burgundy transition-colors truncate">Dra. Fernanda Aranda</span>
+        <span class="text-[10px] sm:text-[11px] uppercase tracking-[0.15em] text-muted">Cirurgiã-Dentista • CRO/AL 6396</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-muted">
+        <a href="#transformacao" class="hover:text-ink transition-colors">O cuidado</a>
+        <a href="#procedimentos" class="hover:text-ink transition-colors">O que eu faço</a>
+        <a href="#resultados" class="hover:text-ink transition-colors">Resultados</a>
+        <a href="#quem-sou" class="hover:text-ink transition-colors">Quem sou</a>
+        <a href="#espaco" class="hover:text-ink transition-colors">O lugar</a>
+        <a href="#localizacao" class="hover:text-ink transition-colors">Onde atendo</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-ink text-ivory px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium hover:bg-burgundy transition-colors">
+          <span>Agendar</span>
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border hairline text-ink hover:bg-sand transition-colors">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Slide-Down Nav -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t hairline bg-ivory px-4 py-3 space-y-1 shadow-lg">
+      <a href="#transformacao" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>O cuidado (interativo)</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#procedimentos" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>O que eu faço</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#resultados" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>Antes e depois</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#quem-sou" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>Quem sou</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#espaco" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>O lugar</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#localizacao" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>Onde atendo</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+      <a href="#duvidas" class="mobile-nav-link flex items-center justify-between py-3 px-2 rounded-xl text-sm text-ink hover:bg-sand">
+        <span>Dúvidas frequentes</span><i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- Hero (Mobile-First Hierarchy) -->
+    <section class="pt-7 pb-12 sm:pt-14 sm:pb-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-7">
+            <!-- Verified Google Rating Pill -->
+            <a href="#avaliacoes" class="inline-flex items-center gap-2 rounded-full bg-sand border hairline px-3 py-1.5 text-[11px] sm:text-xs text-muted hover:border-burgundy/40 transition-colors mb-5">
+              <span class="flex items-center gap-0.5 text-amber-500" aria-label="5 de 5 estrelas">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+              </span>
+              <span class="font-medium text-ink">5,0 no Google</span>
+              <span class="text-muted/60">•</span>
+              <span>16 avaliações • Farol</span>
+            </a>
+
+            <h1 class="font-editorial text-[40px] sm:text-6xl lg:text-[62px] leading-[1.05] font-normal tracking-tight text-ink">
+              Dentista bom é o que te explica <span class="italic text-burgundy">antes de abrir a boca</span>.
+            </h1>
+
+            <p class="mt-4 sm:mt-6 text-[15px] sm:text-lg leading-relaxed text-muted max-w-xl">
+              Você tem direito de saber o que vai ser feito, por quê, quanto tempo leva e quanto custa — antes de sentar na cadeira. Quase todo medo de dentista começa em alguém que não explicou.
+            </p>
+
+            <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <a href="#contato" class="inline-flex items-center justify-center gap-2.5 rounded-full bg-ink text-ivory px-6 py-4 sm:py-3.5 text-sm font-medium hover:bg-burgundy transition-colors shadow-sm">
+                <span>Agendar avaliação</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#transformacao" class="inline-flex items-center justify-center gap-2 rounded-full border hairline bg-ivory text-ink px-6 py-3.5 text-sm font-medium hover:bg-sand transition-colors">
+                <span>Ver o cuidado em camadas</span>
+              </a>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted">
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-burgundy"></i>
+                Seg–Sex até 22h • Sáb até 12h
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="car" class="w-3.5 h-3.5 text-burgundy"></i>
+                Estacionamento no local
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-burgundy"></i>
+                CRO/AL 6396
+              </span>
+            </div>
+          </div>
+
+          <!-- Real Photo of Dra. Fernanda Aranda (properly framed) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl overflow-hidden border hairline bg-sand shadow-md">
+              <img
+                src="./assets/img/01-hero.jpg"
+                alt="Dra. Fernanda Aranda, Cirurgiã-Dentista em Maceió"
+                class="w-full h-[340px] sm:h-[460px] object-cover object-[center_20%]"
+              />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/80 via-ink/30 to-transparent px-5 sm:px-6 py-5 text-ivory">
+                <p class="font-editorial text-2xl leading-tight">Dra. Fernanda Aranda</p>
+                <p class="text-xs text-ivory/85 mt-0.5">Clínica Geral • Cirurgia Oral Menor • Implantodontia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPLE-STYLE SCROLL-DRIVEN TOOTH TRANSFORMATION THEATER (Mobile-First) -->
+    <section id="transformacao" class="relative bg-obsidian text-ivory" style="min-height: 270vh;">
+      <div class="sticky top-14 sm:top-16 h-[calc(100dvh-3.5rem)] sm:h-[calc(100dvh-4rem)] overflow-hidden flex flex-col justify-between pb-16 lg:pb-6">
+        <!-- Ambient Radial Glow -->
+        <div id="toothAmbientGlow" class="pointer-events-none absolute inset-0 transition-opacity duration-300" style="background: radial-gradient(circle at 50% 42%, rgba(168, 128, 92, 0.14) 0%, rgba(13, 12, 11, 0) 62%);"></div>
+
+        <!-- Theater Top Bar -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pt-4 sm:pt-7 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-ivory/50 font-medium">Primeiro saúde. Depois estética.</p>
+            <h2 class="font-editorial text-xl sm:text-4xl text-ivory mt-0.5">
+              Role para ver o dente se transformar.
+            </h2>
+          </div>
+          <div class="flex items-center gap-2 text-[11px] sm:text-xs text-ivory/65 shrink-0">
+            <span id="scrollStageBadge" class="rounded-full border border-ivory/15 bg-ivory/5 px-3 py-1 font-medium text-ivory/90">
+              01 / 04
+            </span>
+            <span id="scrollPercentLabel" class="font-mono text-ivory/50 w-9 text-right">0%</span>
+          </div>
+        </div>
+
+        <!-- Center Stage: Sculptural Tooth + Editorial Copy -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 grid lg:grid-cols-12 gap-3 sm:gap-8 items-center flex-1 min-h-0">
+          <!-- Canvas Container (compact on mobile so everything fits in 100dvh) -->
+          <div class="lg:col-span-6 flex items-center justify-center h-[200px] sm:h-[320px] lg:h-[430px]">
+            <canvas id="toothCanvas" class="w-full h-full max-w-[230px] sm:max-w-[360px] lg:max-w-[430px] max-h-[230px] sm:max-h-[360px] lg:max-h-[430px]"></canvas>
+          </div>
+
+          <!-- Synchronized Narrative -->
+          <div class="lg:col-span-6 space-y-2.5 sm:space-y-5">
+            <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-[0.18em] text-rose-300/90 font-medium">
+              <span id="stageDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+              <span id="stageEyebrow">01 · Diagnóstico na tela</span>
+            </div>
+
+            <h3 id="stageTitle" class="font-editorial text-2xl sm:text-5xl leading-[1.08] text-ivory">
+              Enxergar o problema antes de tocar no dente.
+            </h3>
+
+            <p id="stageDesc" class="text-xs sm:text-base leading-relaxed text-ivory/70 max-w-lg">
+              Placa acumulada, tártaro junto à gengiva e manchas superficiais são mapeados na tela e explicados em português claro — sem surpresas.
+            </p>
+
+            <!-- Live Clinical Metrics -->
+            <div class="grid grid-cols-3 gap-2 sm:gap-3 pt-1 max-w-lg">
+              <div class="rounded-xl bg-ivory/[0.05] border border-ivory/10 p-2.5 sm:p-3">
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-ivory/45">Base gengival</p>
+                <p id="metricGum" class="mt-0.5 text-[11px] sm:text-sm font-medium text-amber-300 truncate">Acúmulo cervical</p>
+              </div>
+              <div class="rounded-xl bg-ivory/[0.05] border border-ivory/10 p-2.5 sm:p-3">
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-ivory/45">Luminosidade</p>
+                <p id="metricShade" class="mt-0.5 text-[11px] sm:text-sm font-medium text-ivory/90 truncate">Tom A3,5</p>
+              </div>
+              <div class="rounded-xl bg-ivory/[0.05] border border-ivory/10 p-2.5 sm:p-3">
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-[0.12em] text-ivory/45">Superfície</p>
+                <p id="metricPolish" class="mt-0.5 text-[11px] sm:text-sm font-medium text-ivory/90 truncate">Opaca / porosa</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Scrubber & Horizontal Scrollable Pills on Mobile -->
+        <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-8 pb-3 sm:pb-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-ivory/10 pt-3">
+            <div id="stageButtons" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-stage-target="0" class="stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/30 bg-ivory text-obsidian font-medium transition-colors">01 Diagnóstico</button>
+              <button type="button" data-stage-target="0.34" class="stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/15 bg-ivory/5 text-ivory/75 hover:text-ivory transition-colors">02 Limpeza</button>
+              <button type="button" data-stage-target="0.68" class="stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/15 bg-ivory/5 text-ivory/75 hover:text-ivory transition-colors">03 Clareamento</button>
+              <button type="button" data-stage-target="1" class="stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/15 bg-ivory/5 text-ivory/75 hover:text-ivory transition-colors">04 Brilho natural</button>
+            </div>
+            <div class="flex-1 flex items-center">
+              <input id="toothScrubber" type="range" min="0" max="100" value="0" aria-label="Controlar transformação do dente" class="apple-scrubber w-full" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verified Patient Proof Banner -->
+    <section id="avaliacoes" class="py-11 sm:py-16 bg-sand border-b hairline">
+      <div class="max-w-5xl mx-auto px-4 sm:px-8">
+        <div class="grid md:grid-cols-12 gap-6 sm:gap-8 items-center">
+          <div class="md:col-span-4 md:border-r hairline md:pr-8">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Avaliações no Google</p>
+            <div class="mt-1.5 flex items-baseline gap-2.5">
+              <span class="font-editorial text-5xl sm:text-6xl font-medium text-ink">5,0</span>
+              <span class="text-sm text-muted">de 5,0</span>
+            </div>
+            <div class="mt-2 flex items-center gap-1 text-amber-500">
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-amber-500"></i>
+            </div>
+            <p class="mt-2 text-xs text-muted">Baseado em 16 avaliações públicas no Google.</p>
+          </div>
+          <div class="md:col-span-8">
+            <blockquote class="font-editorial text-2xl sm:text-3xl italic leading-snug text-ink">
+              “Sempre tive muito medo de dentistas, mas o atendimento da Dra. Fernanda mudou completamente minha visão.”
+            </blockquote>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <span class="text-xs text-muted">Avaliação verificada no Google • Agosto de 2025</span>
+              <a href="https://maps.google.com/maps?cid=7666002057967105167" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-medium text-burgundy hover:underline">
+                <span>Ver todas no Google Maps</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Procedimentos -->
+    <section id="procedimentos" class="py-14 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-7 border-b hairline">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Procedimentos</p>
+            <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl font-normal tracking-tight text-ink">
+              O que eu faço, e como faço
+            </h2>
+          </div>
+          <p class="text-sm text-muted max-w-md">
+            Toque em qualquer tratamento para ver como funciona na prática e já abrir seu agendamento.
+          </p>
+        </div>
+
+        <div id="proceduresList" class="divide-y hairline border-b hairline">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Resultados reais no Instagram (Antes e Depois) -->
+    <section id="resultados" class="py-14 sm:py-20 bg-sand border-y hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Resultados reais • @fvgaranda</p>
+            <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl font-normal text-ink">
+              Antes e depois publicados no Instagram
+            </h2>
+          </div>
+          <a href="https://www.instagram.com/fvgaranda/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border hairline bg-ivory px-5 py-2.5 text-xs sm:text-sm font-medium text-ink hover:bg-ink hover:text-ivory transition-colors w-fit">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+            <span>Ver perfil @fvgaranda</span>
+          </a>
+        </div>
+
+        <div class="grid md:grid-cols-12 gap-5 sm:gap-6 items-stretch">
+          <div class="md:col-span-7 rounded-2xl bg-ivory border hairline p-5 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-sand px-3 py-1 text-[11px] font-medium text-burgundy">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  Caso publicado no Instagram
+                </span>
+                <span class="text-xs text-muted">CRO/AL 6396</span>
+              </div>
+
+              <h3 class="mt-4 font-editorial text-2xl sm:text-3xl text-ink">
+                Remoção de tártaro e limpeza periodontal em contenção ortodôntica
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                Comparativo de antes e depois na face lingual dos dentes anteriores inferiores com contenção fixa — mostrando como a limpeza cuidadosa devolve saúde gengival e leveza sem desgaste desnecessário.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <a href="https://www.instagram.com/fvgaranda/p/DfU5V_Zypls/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-ivory px-5 py-3 text-xs sm:text-sm font-medium hover:bg-burgundy transition-colors">
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+                <span>Ver antes e depois no Instagram</span>
+              </a>
+              <button id="scheduleCleaningFromCaseBtn" type="button" class="py-2 text-xs sm:text-sm font-medium text-burgundy hover:underline text-center sm:text-right">
+                Quero agendar limpeza →
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 rounded-2xl bg-ivory/75 border hairline p-5 sm:p-8 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.16em] text-muted font-semibold">Transparência clínica (CFO)</p>
+              <h3 class="mt-2 font-editorial text-2xl text-ink">
+                Cada sorriso tem uma biologia única.
+              </h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                As imagens de evolução clínica são publicadas exclusivamente com autorização do paciente (Resolução CFO nº 196/2019). Na sua avaliação, analisamos o que faz sentido para o seu caso.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t hairline">
+              <a href="https://www.instagram.com/fvgaranda/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm font-medium text-ink hover:text-burgundy transition-colors">
+                <span>Acompanhar casos em @fvgaranda</span>
+                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quem sou / Filosofia (with Real Photo 02) -->
+    <section id="quem-sou" class="py-14 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-7">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Quem sou</p>
+            <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl leading-[1.1] font-normal text-ink">
+              Quase todo medo de dentista começa em alguém que não explicou o que ia fazer.
+            </h2>
+
+            <div class="mt-6 space-y-4 text-sm sm:text-base leading-relaxed text-muted">
+              <p>
+                Por isso eu começo pela conversa, não pelo motor. Examino, mostro o que encontrei na tela, explico o que é urgente, o que pode esperar e o que não precisa ser feito. Daí sai um plano em etapas, com preço de cada uma — você decide o ritmo sabendo o que está adiando.
+              </p>
+              <p>
+                A parte estética vem depois da parte funcional, e eu digo isso mesmo quando a pessoa chegou querendo só o sorriso da foto. Lente aplicada sobre dente doente é dinheiro que vai embora duas vezes. Primeiro a base fica boa, depois a gente faz bonito — e nessa ordem o resultado dura.
+              </p>
+              <p>
+                E eu digo o que não é comigo. Tem caso que é de cirurgião, de ortodontista, de periodontista. Encaminho sem rodeio: resolver mal para não perder o paciente é o jeito mais rápido de perder de vez.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border hairline bg-sand/50 shadow-sm">
+              <img
+                src="./assets/img/02-quem-sou.jpg"
+                alt="Dra. Fernanda Aranda em seu consultório"
+                class="w-full h-72 sm:h-96 object-cover object-top"
+              />
+              <div class="p-5 sm:p-6 bg-ivory">
+                <p class="font-editorial text-2xl text-ink">Dra. Fernanda Aranda</p>
+                <p class="text-xs font-medium text-burgundy mt-0.5">Cirurgiã-Dentista • CRO/AL 6396</p>
+                <ul class="mt-3 space-y-1.5 text-xs text-muted">
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span>Clínica Geral</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span>Aperfeiçoamento em Cirurgia Oral Menor</li>
+                  <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-burgundy"></span>Pós-Graduanda em Implantodontia</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t hairline flex items-center justify-between text-xs">
+                  <a href="https://www.instagram.com/fvgaranda/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-ink hover:text-burgundy font-medium transition-colors">
+                    <i data-lucide="instagram" class="w-4 h-4"></i>
+                    <span>@fvgaranda</span>
+                  </a>
+                  <a href="#contato" class="text-burgundy font-medium hover:underline">Agendar conversa →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Pilares -->
+        <div class="mt-10 pt-8 border-t hairline grid sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="bg-sand/55 rounded-xl p-5 sm:p-6 border hairline">
+            <span class="font-editorial text-2xl text-burgundy">01</span>
+            <h3 class="mt-1.5 font-editorial text-2xl text-ink">Avaliação com a tela ligada</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              Você vê o que eu vejo. Explicado em português claro, antes de qualquer procedimento.
+            </p>
+          </div>
+          <div class="bg-sand/55 rounded-xl p-5 sm:p-6 border hairline">
+            <span class="font-editorial text-2xl text-burgundy">02</span>
+            <h3 class="mt-1.5 font-editorial text-2xl text-ink">Plano em etapas, com preço</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              O que é urgente, o que pode esperar e quanto custa cada parte. Você escolhe o ritmo.
+            </p>
+          </div>
+          <div class="bg-sand/55 rounded-xl p-5 sm:p-6 border hairline">
+            <span class="font-editorial text-2xl text-burgundy">03</span>
+            <h3 class="mt-1.5 font-editorial text-2xl text-ink">Função antes de estética</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">
+              Primeiro a base fica boa. Depois a gente faz bonito — nessa ordem o resultado dura.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- O Espaço (Swipeable Carousel on Mobile + 3-Col Grid on Desktop) -->
+    <section id="espaco" class="py-14 sm:py-22 bg-sand border-y hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">O lugar</p>
+            <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl font-normal text-ink">
+              Um espaço pensado para tirar a tensão da consulta
+            </h2>
+          </div>
+          <p class="text-xs text-muted">Deslize ou toque nas fotos para ampliar</p>
+        </div>
+
+        <div id="galleryGrid" class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-6 no-scrollbar">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Onde Atendo + Mapa Real -->
+    <section id="localizacao" class="py-14 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Onde eu atendo</p>
+              <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl font-normal text-ink">
+                Centenário Office, no Farol
+              </h2>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Localização prática na Av. Fernandes Lima, com estacionamento no local e horários estendidos para facilitar quem trabalha o dia todo.
+              </p>
+
+              <div class="mt-6 space-y-4 text-sm">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="map-pin" class="w-4 h-4 text-burgundy mt-1 shrink-0"></i>
+                  <div>
+                    <p class="font-medium text-ink">Endereço</p>
+                    <p class="text-muted">Centenário Office — Av. Fernandes Lima, 8</p>
+                    <p class="text-muted">Farol, Maceió - AL • CEP 57051-000</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="clock" class="w-4 h-4 text-burgundy mt-1 shrink-0"></i>
+                  <div>
+                    <p class="font-medium text-ink">Horários (com hora marcada)</p>
+                    <p class="text-muted">Segunda a sexta: 08h às 22h</p>
+                    <p class="text-muted">Sábado: 08h às 12h • Domingo: Fechado</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="phone" class="w-4 h-4 text-burgundy mt-1 shrink-0"></i>
+                  <div>
+                    <p class="font-medium text-ink">WhatsApp e telefone</p>
+                    <a href="https://wa.me/5582999206300" target="_blank" rel="noopener noreferrer" class="text-muted hover:text-burgundy transition-colors">(82) 99920-6300</a>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-burgundy mt-1 shrink-0"></i>
+                  <div>
+                    <p class="font-medium text-ink">Facilidades do consultório</p>
+                    <p class="text-muted">Estacionamento no local com acessibilidade • Cartão de crédito, débito e aproximação (NFC)</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="https://maps.google.com/maps?cid=7666002057967105167" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-ivory px-5 py-3.5 text-xs sm:text-sm font-medium hover:bg-burgundy transition-colors">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                <span>Como chegar no Google Maps</span>
+              </a>
+              <button id="copyAddressBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border hairline bg-ivory text-ink px-5 py-3.5 text-xs sm:text-sm font-medium hover:bg-sand transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copiar endereço</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="h-full min-h-[300px] sm:min-h-[420px] rounded-2xl overflow-hidden border hairline shadow-sm bg-ivory flex flex-col">
+              <div id="clinicMap" class="w-full h-[300px] sm:h-[420px] flex-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dúvidas Frequentes -->
+    <section id="duvidas" class="py-14 sm:py-20 bg-sand border-t hairline">
+      <div class="max-w-4xl mx-auto px-4 sm:px-8">
+        <div class="mb-8">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium">Antes da primeira consulta</p>
+          <h2 class="mt-1.5 font-editorial text-3xl sm:text-5xl font-normal text-ink">
+            Dúvidas comuns de quem está pensando em agendar
+          </h2>
+        </div>
+
+        <div id="faqList" class="divide-y hairline border-y hairline">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Contato Inteligente (Pré-triagem WhatsApp) -->
+    <section id="contato" class="py-14 sm:py-22 bg-ink text-ivory">
+      <div class="max-w-6xl mx-auto px-4 sm:px-8">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div class="lg:col-span-5">
+            <p class="text-[11px] uppercase tracking-[0.18em] text-stone/70 font-medium">Agendamento pelo WhatsApp</p>
+            <h2 class="mt-1.5 font-editorial text-4xl sm:text-5xl leading-[1.08] font-normal text-ivory">
+              Me conta o que está te incomodando
+            </h2>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-ivory/75">
+              Pode ser dor, pode ser o sorriso na foto, pode ser só que faz tempo que você não vai. Escolha o tema e já envie a mensagem pronta no WhatsApp — o resto a gente vê com calma na avaliação.
+            </p>
+
+            <div class="mt-7 pt-6 border-t border-ivory/15 space-y-3 text-sm text-ivory/80">
+              <div class="flex items-center gap-3">
+                <i data-lucide="phone" class="w-4 h-4 text-ivory/60"></i>
+                <span>(82) 99920-6300</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-ivory/60"></i>
+                <span>Centenário Office — Av. Fernandes Lima, 8, Farol, Maceió</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="instagram" class="w-4 h-4 text-ivory/60"></i>
+                <a href="https://www.instagram.com/fvgaranda/" target="_blank" rel="noopener noreferrer" class="hover:text-ivory underline underline-offset-4">@fvgaranda</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive WhatsApp Builder -->
+          <div class="lg:col-span-7 bg-ivory text-ink rounded-2xl p-5 sm:p-8 shadow-xl">
+            <div class="space-y-5 sm:space-y-6">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-[0.14em] text-muted mb-2.5">
+                  1. Qual o motivo principal?
+                </label>
+                <div id="topicChips" class="flex flex-wrap gap-2">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-[0.14em] text-muted mb-2.5">
+                  2. Melhor turno para você
+                </label>
+                <div id="shiftChips" class="flex flex-wrap gap-2">
+                  <!-- Rendered by JS -->
+                </div>
+              </div>
+
+              <div>
+                <label for="patientNote" class="block text-xs font-semibold uppercase tracking-[0.14em] text-muted mb-2">
+                  3. Quer acrescentar algo? <span class="font-normal normal-case tracking-normal">(opcional)</span>
+                </label>
+                <textarea
+                  id="patientNote"
+                  rows="2"
+                  placeholder="Ex.: Faz mais de um ano que não vou ao dentista e sinto sensibilidade ao beber algo gelado..."
+                  class="w-full rounded-xl border hairline bg-sand/50 px-4 py-3 text-sm text-ink placeholder:text-muted/60 focus:outline-none focus:ring-2 focus:ring-burgundy/30 focus:border-burgundy"
+                ></textarea>
+              </div>
+
+              <!-- Live Preview -->
+              <div class="rounded-xl bg-sand/70 border hairline p-4">
+                <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-medium mb-1.5">Prévia da sua mensagem</p>
+                <p id="messagePreview" class="text-sm text-ink leading-relaxed whitespace-pre-line"></p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3">
+                <a
+                  id="whatsappSendBtn"
+                  href="https://wa.me/5582999206300"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex-1 inline-flex items-center justify-center gap-2.5 rounded-full bg-burgundy text-ivory px-6 py-4 sm:py-3.5 text-sm font-medium hover:bg-burgundyDark transition-colors"
+                >
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  <span>Enviar pelo WhatsApp</span>
+                </a>
+                <button
+                  id="copyMsgBtn"
+                  type="button"
+                  class="inline-flex items-center justify-center gap-2 rounded-full border hairline bg-ivory text-ink px-5 py-3.5 text-sm font-medium hover:bg-sand transition-colors"
+                >
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copiar texto</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (with extra bottom clearance for mobile thumb dock) -->
+  <footer class="bg-ink text-ivory/65 border-t border-ivory/10 pt-10 pb-24 lg:pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <p class="text-ivory/85 font-medium">Dra. Fernanda Vieira Gomes Aranda • Cirurgiã-Dentista • CRO/AL 6396</p>
+        <p>© 2026 Dra. Fernanda Aranda. Todos os direitos reservados.</p>
+      </div>
+      <p class="text-[11px] leading-relaxed text-ivory/50 max-w-4xl">
+        Os procedimentos descritos neste site são individualizados e dependem de avaliação presencial. Resultados variam conforme as características clínicas de cada paciente e nenhum resultado é garantido. Este conteúdo tem caráter informativo e não substitui consulta odontológica presencial.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Thumb-Zone Bottom Navigation Dock -->
+  <nav id="mobileDock" aria-label="Navegação rápida mobile" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-ivory/95 backdrop-blur-md border-t hairline px-3 py-2" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom));">
+    <div class="max-w-md mx-auto grid grid-cols-4 items-center gap-1">
+      <a href="#transformacao" data-dock-target="transformacao" class="dock-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] text-muted hover:text-ink transition-colors">
+        <i data-lucide="sparkles" class="w-4 h-4 mb-0.5"></i>
+        <span>Cuidado</span>
+      </a>
+      <a href="#procedimentos" data-dock-target="procedimentos" class="dock-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] text-muted hover:text-ink transition-colors">
+        <i data-lucide="list-checks" class="w-4 h-4 mb-0.5"></i>
+        <span>Serviços</span>
+      </a>
+      <a href="#localizacao" data-dock-target="localizacao" class="dock-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] text-muted hover:text-ink transition-colors">
+        <i data-lucide="map-pin" class="w-4 h-4 mb-0.5"></i>
+        <span>Local</span>
+      </a>
+      <a href="#contato" data-dock-target="contato" class="flex items-center justify-center gap-1.5 rounded-full bg-burgundy text-ivory py-2.5 px-3 text-xs font-medium shadow-sm active:scale-95 transition-transform">
+        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+        <span>Agendar</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Procedure Detail Modal -->
+  <div id="procedureModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-ivory text-ink rounded-t-3xl sm:rounded-2xl max-w-xl w-full border hairline shadow-2xl overflow-hidden">
+      <div class="px-5 sm:px-6 py-4 sm:py-5 border-b hairline flex items-start justify-between gap-4">
+        <div>
+          <p id="modalStep" class="text-[11px] uppercase tracking-[0.18em] text-burgundy font-medium"></p>
+          <h3 id="modalTitle" class="font-editorial text-2xl sm:text-3xl text-ink mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Fechar detalhes" class="w-10 h-10 rounded-full border hairline inline-flex items-center justify-center text-muted hover:text-ink hover:bg-sand transition-colors shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 space-y-4 max-h-[65vh] overflow-y-auto">
+        <p id="modalTagline" class="font-editorial text-xl italic text-burgundy"></p>
+        <p id="modalDesc" class="text-sm leading-relaxed text-muted"></p>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div class="rounded-xl bg-sand/70 border hairline p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-semibold">Como funciona</p>
+            <p id="modalHow" class="mt-1.5 text-xs leading-relaxed text-ink"></p>
+          </div>
+          <div class="rounded-xl bg-sand/70 border hairline p-4">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted font-semibold">Quando é indicado</p>
+            <p id="modalWhen" class="mt-1.5 text-xs leading-relaxed text-ink"></p>
+          </div>
+        </div>
+      </div>
+      <div class="px-5 sm:px-6 py-4 bg-sand/60 border-t hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <span class="text-xs text-muted">Planejamento individualizado após avaliação</span>
+        <button id="modalScheduleBtn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink text-ivory px-5 py-3 text-xs sm:text-sm font-medium hover:bg-burgundy transition-colors">
+          <span>Agendar este atendimento</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="max-w-4xl w-full bg-ivory rounded-2xl overflow-hidden border hairline shadow-2xl">
+      <div class="relative bg-ink">
+        <img id="lightboxImg" src="" alt="" class="w-full max-h-[70vh] object-contain mx-auto" />
+        <button id="closeLightboxBtn" type="button" aria-label="Fechar imagem" class="absolute top-3 right-3 w-10 h-10 rounded-full bg-ink/75 text-ivory inline-flex items-center justify-center hover:bg-ink transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-5 sm:px-6 py-4 flex items-center justify-between gap-4">
+        <div>
+          <p id="lightboxTitle" class="font-editorial text-2xl text-ink"></p>
+          <p id="lightboxCaption" class="text-xs text-muted mt-0.5"></p>
+        </div>
+        <span class="text-[11px] text-muted shrink-0">Centenário Office</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-20 lg:bottom-5 right-4 sm:right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-ink text-ivory text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg border border-ivory/15 flex items-center gap-2">
+    <i data-lucide="check" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toastText">Copiado!</span>
+  </div>
+
+  <script>
+    const PROCEDURES = [
+      {
+        id: 'avaliacao',
+        number: '01',
+        title: 'Avaliação completa',
+        short: 'A consulta em que você vê o que eu vejo.',
+        topicLabel: 'Avaliação geral',
+        desc: 'Antes de qualquer procedimento, fazemos uma conversa sem pressa e um exame detalhado com apoio visual na tela. Você sai sabendo exatamente o que precisa de atenção imediata, o que pode esperar e o valor de cada etapa.',
+        how: 'Conversa inicial, exame clínico minucioso e apresentação do plano em etapas, em português claro e sem pressão.',
+        when: 'Ideal para quem quer começar do zero, está há muito tempo sem ir ao dentista ou busca uma segunda opinião honesta.'
+      },
+      {
+        id: 'prevencao',
+        number: '02',
+        title: 'Prevenção e limpeza',
+        short: 'O que evita o tratamento caro lá na frente.',
+        topicLabel: 'Prevenção e limpeza',
+        desc: 'Profilaxia cuidadosa e remoção de tártaro (inclusive em contenções ortodônticas) para proteger gengivas e esmalte. É a base para manter seus dentes naturais saudáveis e evitar intervenções complexas no futuro.',
+        how: 'Remoção delicada de tártaro, polimento e orientações práticas adaptadas à sua rotina de escovação.',
+        when: 'Recomendada periodicamente (a cada 6 meses) ou sempre que houver sangramento gengival ou acúmulo próximo à gengiva.'
+      },
+      {
+        id: 'estetica',
+        number: '03',
+        title: 'Odontologia estética',
+        short: 'Resina e lentes — depois que a base está boa.',
+        topicLabel: 'Estética (resina ou lentes)',
+        desc: 'Planejamento estético respeitando o formato do seu rosto, a naturalidade do sorriso e, acima de tudo, a saúde da estrutura dental. Primeiro garantimos que a base está saudável; depois refinamos forma, proporção e cor.',
+        how: 'Avaliação funcional prévia, definição de objetivos realistas e execução conservadora com resinas ou lentes conforme indicação clínica.',
+        when: 'Para dentes desgastados, fraturados, com espaços ou alterações de formato que incomodam no dia a dia ou nas fotos.'
+      },
+      {
+        id: 'clareamento',
+        number: '04',
+        title: 'Clareamento dental',
+        short: 'Com o tom real que o seu dente alcança, dito antes.',
+        topicLabel: 'Clareamento dental',
+        desc: 'Protocolo seguro e acompanhado para clarear o sorriso de forma natural, preservando a integridade do esmalte e controlando a sensibilidade. Alinhamos antes a expectativa real para o seu tipo de dente.',
+        how: 'Verificação prévia de restaurações e gengiva, seguida do protocolo mais confortável (consultório, supervisionado ou combinado).',
+        when: 'Para quem percebe o sorriso amarelado pelo tempo, café ou hábitos alimentares e quer recuperar luminosidade com segurança.'
+      },
+      {
+        id: 'cirurgia',
+        number: '05',
+        title: 'Cirurgia oral menor e implantodontia',
+        short: 'Condução técnica segura, com explicação passo a passo.',
+        topicLabel: 'Cirurgia oral / Implantes',
+        desc: 'Atendimento voltado para extrações de sisos, cirurgias orais menores e reabilitação com implantes (área de aperfeiçoamento e pós-graduação da Dra. Fernanda), sempre priorizando conforto anestésico e pós-operatório orientado.',
+        how: 'Avaliação radiográfica prévia, planejamento cirúrgico detalhado e acompanhamento próximo na recuperação.',
+        when: 'Indicado para dor ou indicação de remoção de sisos, raízes residuais ou planejamento de reabilitação com implantes.'
+      }
+    ];
+
+    const GALLERY = [
+      {
+        title: 'A sala',
+        caption: 'Recepção acolhedora e silenciosa no Centenário Office, sem a correria de clínicas lotadas.',
+        src: './assets/img/03-sala.jpg'
+      },
+      {
+        title: 'O consultório',
+        caption: 'Ambiente preparado para avaliação com a tela ligada e atendimento calmo, passo a passo.',
+        src: './assets/img/04-consultorio.jpg'
+      },
+      {
+        title: 'A vista',
+        caption: 'Luz natural e amplitude no bairro do Farol, em Maceió — para deixar a consulta ainda mais leve.',
+        src: './assets/img/05-vista.jpg'
+      }
+    ];
+
+    const FAQS = [
+      {
+        q: 'Tenho muito medo de dentista e faz tempo que não vou. Como é a primeira consulta?',
+        a: 'A primeira consulta começa na conversa, não no motor. Você conta no seu ritmo o que sente ou o que te preocupa, fazemos a avaliação com calma e nada é feito sem que você entenda e concorde antes.'
+      },
+      {
+        q: 'Consigo agendar depois do trabalho ou no sábado?',
+        a: 'Sim. O consultório atende com hora marcada de segunda a sexta das 08h às 22h, e aos sábados das 08h às 12h — justamente para facilitar quem tem rotina corrida.'
+      },
+      {
+        q: 'O prédio tem estacionamento? Quais formas de pagamento são aceitas?',
+        a: 'Sim, o Centenário Office conta com estacionamento no local e acessibilidade. Aceitamos cartão de crédito, cartão de débito e pagamento por aproximação (NFC).'
+      },
+      {
+        q: 'Preciso levar algum exame para a avaliação?',
+        a: 'Não é obrigatório. Se você já tiver alguma radiografia recente, pode trazer ou enviar pelo WhatsApp, mas caso seja necessário algum exame complementar, eu te oriento na própria consulta.'
+      }
+    ];
+
+    const TOPICS = [
+      'Avaliação geral',
+      'Dor ou incômodo',
+      'Prevenção e limpeza',
+      'Estética (resina ou lentes)',
+      'Clareamento dental',
+      'Cirurgia oral / Implantes'
+    ];
+
+    const SHIFTS = [
+      'Manhã (08h–12h)',
+      'Tarde (13h–18h)',
+      'Noite (18h–22h)',
+      'Sábado manhã (08h–12h)',
+      'Qualquer horário'
+    ];
+
+    const TOOTH_STAGES = [
+      {
+        badge: '01 / 04',
+        eyebrow: '01 · Diagnóstico na tela',
+        title: 'Enxergar o problema antes de tocar no dente.',
+        desc: 'Placa acumulada, tártaro junto à gengiva e manchas superficiais são mapeados na tela e explicados em português claro — sem surpresas.',
+        gum: 'Acúmulo cervical',
+        gumClass: 'text-amber-300',
+        shade: 'Tom A3,5',
+        polish: 'Opaca / porosa',
+        dot: 'bg-amber-400'
+      },
+      {
+        badge: '02 / 04',
+        eyebrow: '02 · Limpeza e remoção de tártaro',
+        title: 'Primeiro a base fica saudável.',
+        desc: 'A remoção delicada do tártaro e do biofilme devolve o contorno saudável à gengiva e expõe o esmalte natural sem desgaste desnecessário.',
+        gum: 'Gengiva calma',
+        gumClass: 'text-emerald-300',
+        shade: 'Tom A2,5',
+        polish: 'Limpa e regular',
+        dot: 'bg-emerald-400'
+      },
+      {
+        badge: '03 / 04',
+        eyebrow: '03 · Clareamento seguro',
+        title: 'Luminosidade real, sem branco artificial.',
+        desc: 'Com a estrutura saudável, elevamos a luminosidade de forma progressiva, preservando a translucidez incisal e o conforto contra sensibilidade.',
+        gum: 'Saudável',
+        gumClass: 'text-emerald-300',
+        shade: 'Tom A1 natural',
+        polish: 'Esmalte translúcido',
+        dot: 'bg-sky-300'
+      },
+      {
+        badge: '04 / 04',
+        eyebrow: '04 · Acabamento e brilho natural',
+        title: 'Função primeiro. Estética que dura.',
+        desc: 'Polimento de alto brilho, bordas harmônicas e reflexão natural de luz. Um sorriso bonito porque foi construído na ordem certa.',
+        gum: 'Saúde plena',
+        gumClass: 'text-emerald-300',
+        shade: 'Pérola natural',
+        polish: 'Brilho espelhado',
+        dot: 'bg-ivory'
+      }
+    ];
+
+    const state = {
+      selectedTopic: TOPICS[0],
+      selectedShift: SHIFTS[0],
+      note: '',
+      openFaqIndex: 0,
+      activeProcedureId: null,
+      toothTargetProgress: 0,
+      toothSmoothProgress: 0,
+      manualOverrideUntil: 0
+    };
+
+    function clamp(v, min, max) {
+      return Math.max(min, Math.min(max, v));
+    }
+
+    function lerp(a, b, t) {
+      return a + (b - a) * t;
+    }
+
+    function mixColor(c1, c2, t) {
+      const k = clamp(t, 0, 1);
+      const r = Math.round(lerp(c1[0], c2[0], k));
+      const g = Math.round(lerp(c1[1], c2[1], k));
+      const b = Math.round(lerp(c1[2], c2[2], k));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // Apple-Standard Sculptural Tooth Renderer (High-DPI Canvas)
+    function initToothTheater() {
+      const canvas = document.getElementById('toothCanvas');
+      const section = document.getElementById('transformacao');
+      const scrubber = document.getElementById('toothScrubber');
+      if (!canvas || !section) return;
+
+      const ctx = canvas.getContext('2d');
+      let width = 320;
+      let height = 320;
+
+      const tartarSpots = [
+        { x: -0.52, y: 0.24, r: 0.11, s: 0.9 },
+        { x: -0.34, y: 0.30, r: 0.14, s: 1.0 },
+        { x: -0.12, y: 0.33, r: 0.12, s: 0.85 },
+        { x: 0.10, y: 0.32, r: 0.13, s: 0.95 },
+        { x: 0.32, y: 0.29, r: 0.14, s: 1.0 },
+        { x: 0.50, y: 0.23, r: 0.10, s: 0.85 },
+        { x: -0.22, y: 0.18, r: 0.08, s: 0.7 },
+        { x: 0.24, y: 0.17, r: 0.09, s: 0.75 }
+      ];
+
+      const stainPatches = [
+        { x: -0.28, y: -0.10, rx: 0.24, ry: 0.34 },
+        { x: 0.22, y: -0.04, rx: 0.26, ry: 0.30 },
+        { x: 0.0, y: 0.12, rx: 0.36, ry: 0.22 }
+      ];
+
+      const sparkles = [
+        { x: -0.34, y: -0.44, phase: 0.2, size: 11 },
+        { x: 0.38, y: -0.28, phase: 1.9, size: 14 },
+        { x: -0.18, y: 0.06, phase: 3.4, size: 9 },
+        { x: 0.26, y: -0.56, phase: 4.8, size: 8 }
+      ];
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(190, rect.width);
+        height = Math.max(190, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function traceCrownPath(c, s) {
+        c.beginPath();
+        c.moveTo(0, -0.78 * s);
+        c.bezierCurveTo(0.42 * s, -0.80 * s, 0.74 * s, -0.60 * s, 0.72 * s, -0.16 * s);
+        c.bezierCurveTo(0.70 * s, 0.18 * s, 0.56 * s, 0.44 * s, 0.44 * s, 0.62 * s);
+        c.bezierCurveTo(0.36 * s, 0.78 * s, 0.20 * s, 0.88 * s, 0.08 * s, 0.74 * s);
+        c.bezierCurveTo(0.03 * s, 0.68 * s, -0.03 * s, 0.68 * s, -0.08 * s, 0.74 * s);
+        c.bezierCurveTo(-0.20 * s, 0.88 * s, -0.36 * s, 0.78 * s, -0.44 * s, 0.62 * s);
+        c.bezierCurveTo(-0.56 * s, 0.44 * s, -0.70 * s, 0.18 * s, -0.72 * s, -0.16 * s);
+        c.bezierCurveTo(-0.74 * s, -0.60 * s, -0.42 * s, -0.80 * s, 0, -0.78 * s);
+        c.closePath();
+      }
+
+      function drawSparkle(c, x, y, r, alpha) {
+        if (alpha <= 0.01) return;
+        c.save();
+        c.translate(x, y);
+        c.fillStyle = `rgba(255, 253, 248, ${alpha})`;
+        c.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const a = (i * Math.PI) / 2;
+          c.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          c.lineTo(Math.cos(a + Math.PI / 4) * (r * 0.22), Math.sin(a + Math.PI / 4) * (r * 0.22));
+        }
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      let lastStageIndex = -1;
+      function syncStageUI(p) {
+        const idx = p < 0.25 ? 0 : p < 0.56 ? 1 : p < 0.84 ? 2 : 3;
+        const pct = Math.round(p * 100);
+        const pctEl = document.getElementById('scrollPercentLabel');
+        if (pctEl) pctEl.textContent = `${pct}%`;
+        if (scrubber && document.activeElement !== scrubber) {
+          scrubber.value = String(pct);
+        }
+
+        const glow = document.getElementById('toothAmbientGlow');
+        if (glow) {
+          const warmR = Math.round(lerp(168, 245, p));
+          const warmG = Math.round(lerp(122, 238, p));
+          const warmB = Math.round(lerp(82, 228, p));
+          const opacity = lerp(0.14, 0.26, p).toFixed(2);
+          glow.style.background = `radial-gradient(circle at 45% 42%, rgba(${warmR}, ${warmG}, ${warmB}, ${opacity}) 0%, rgba(13, 12, 11, 0) 60%)`;
+        }
+
+        if (idx === lastStageIndex) return;
+        lastStageIndex = idx;
+        const st = TOOTH_STAGES[idx];
+        document.getElementById('scrollStageBadge').textContent = st.badge;
+        document.getElementById('stageEyebrow').textContent = st.eyebrow;
+        document.getElementById('stageTitle').textContent = st.title;
+        document.getElementById('stageDesc').textContent = st.desc;
+        const gumEl = document.getElementById('metricGum');
+        gumEl.textContent = st.gum;
+        gumEl.className = `mt-0.5 text-[11px] sm:text-sm font-medium truncate ${st.gumClass}`;
+        document.getElementById('metricShade').textContent = st.shade;
+        document.getElementById('metricPolish').textContent = st.polish;
+        document.getElementById('stageDot').className = `w-2 h-2 rounded-full ${st.dot}`;
+
+        document.querySelectorAll('.stage-pill').forEach((btn, i) => {
+          if (i === idx) {
+            btn.className = 'stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/30 bg-ivory text-obsidian font-medium transition-colors';
+          } else {
+            btn.className = 'stage-pill shrink-0 rounded-full px-3 py-1.5 text-xs border border-ivory/15 bg-ivory/5 text-ivory/70 hover:text-ivory transition-colors';
+          }
+        });
+      }
+
+      function drawTooth(p, timeSec) {
+        ctx.clearRect(0, 0, width, height);
+
+        const cx = width / 2;
+        const cy = height / 2 + Math.sin(timeSec * 1.4) * 3.5;
+        const scale = Math.min(width, height) * 0.43;
+
+        const rot = lerp(-0.08, 0.04, p) + Math.sin(timeSec * 0.9) * 0.012;
+        const zoom = lerp(0.95, 1.04, p);
+
+        // Floor shadow
+        ctx.save();
+        const shadowGrad = ctx.createRadialGradient(cx, cy + scale * 1.0, 4, cx, cy + scale * 1.0, scale * 0.8);
+        shadowGrad.addColorStop(0, `rgba(0, 0, 0, ${lerp(0.55, 0.35, p)})`);
+        shadowGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = shadowGrad;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + scale * 1.0, scale * 0.72, scale * 0.13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Outer studio halo
+        ctx.save();
+        const haloAlpha = lerp(0.06, 0.24, p);
+        const halo = ctx.createRadialGradient(cx, cy - scale * 0.1, scale * 0.2, cx, cy, scale * 1.15);
+        halo.addColorStop(0, `rgba(255, 250, 240, ${haloAlpha})`);
+        halo.addColorStop(1, 'rgba(255, 250, 240, 0)');
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, scale * 1.15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rot);
+        ctx.scale(zoom, zoom);
+
+        traceCrownPath(ctx, scale);
+        ctx.save();
+        ctx.clip();
+
+        const bleachT = clamp((p - 0.30) / 0.65, 0, 1);
+        const topCol = mixColor([222, 206, 173], [254, 253, 250], bleachT);
+        const midCol = mixColor([198, 177, 136], [244, 241, 235], bleachT);
+        const deepCol = mixColor([144, 121, 86], [202, 196, 188], bleachT);
+
+        const bodyGrad = ctx.createRadialGradient(
+          -0.24 * scale, -0.34 * scale, 0.08 * scale,
+          0.05 * scale, 0.08 * scale, 1.12 * scale
+        );
+        bodyGrad.addColorStop(0, topCol);
+        bodyGrad.addColorStop(0.55, midCol);
+        bodyGrad.addColorStop(1, deepCol);
+        ctx.fillStyle = bodyGrad;
+        ctx.fillRect(-scale, -scale, scale * 2, scale * 2);
+
+        const cuspGrad = ctx.createLinearGradient(0, -0.78 * scale, 0, 0.2 * scale);
+        cuspGrad.addColorStop(0, `rgba(255,255,255,${lerp(0.12, 0.45, p)})`);
+        cuspGrad.addColorStop(0.45, 'rgba(255,255,255,0)');
+        cuspGrad.addColorStop(1, `rgba(110,95,80,${lerp(0.18, 0.05, p)})`);
+        ctx.fillStyle = cuspGrad;
+        ctx.fillRect(-scale, -scale, scale * 2, scale * 2);
+
+        const transAlpha = clamp((p - 0.45) / 0.55, 0, 1) * 0.24;
+        if (transAlpha > 0.01) {
+          const incisalGrad = ctx.createLinearGradient(0, -0.82 * scale, 0, -0.52 * scale);
+          incisalGrad.addColorStop(0, `rgba(195, 224, 248, ${transAlpha})`);
+          incisalGrad.addColorStop(1, 'rgba(195, 224, 248, 0)');
+          ctx.fillStyle = incisalGrad;
+          ctx.fillRect(-scale, -scale, scale * 2, scale * 0.5);
+        }
+
+        const stainAlpha = (1 - clamp((p - 0.22) / 0.48, 0, 1)) * 0.42;
+        if (stainAlpha > 0.01) {
+          stainPatches.forEach((sp) => {
+            const sg = ctx.createRadialGradient(
+              sp.x * scale, sp.y * scale, 0.02 * scale,
+              sp.x * scale, sp.y * scale, sp.rx * scale
+            );
+            sg.addColorStop(0, `rgba(128, 92, 46, ${stainAlpha})`);
+            sg.addColorStop(1, 'rgba(128, 92, 46, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.ellipse(sp.x * scale, sp.y * scale, sp.rx * scale, sp.ry * scale, 0.15, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        const tartarFade = 1 - clamp((p - 0.16) / 0.36, 0, 1);
+        if (tartarFade > 0.01) {
+          tartarSpots.forEach((ts) => {
+            const driftY = (1 - tartarFade) * 0.12 * scale;
+            const r = ts.r * scale * (0.45 + 0.55 * tartarFade);
+            const tg = ctx.createRadialGradient(
+              ts.x * scale, ts.y * scale + driftY, r * 0.1,
+              ts.x * scale, ts.y * scale + driftY, r
+            );
+            tg.addColorStop(0, `rgba(154, 120, 68, ${0.78 * tartarFade * ts.s})`);
+            tg.addColorStop(0.7, `rgba(176, 146, 94, ${0.55 * tartarFade * ts.s})`);
+            tg.addColorStop(1, 'rgba(176, 146, 94, 0)');
+            ctx.fillStyle = tg;
+            ctx.beginPath();
+            ctx.arc(ts.x * scale, ts.y * scale + driftY, r, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        const scanVisibility = 1 - clamp((p - 0.18) / 0.14, 0, 1);
+        if (scanVisibility > 0.01) {
+          const scanY = lerp(-0.72, 0.62, (Math.sin(timeSec * 2.1) + 1) / 2) * scale;
+          const scanGrad = ctx.createLinearGradient(0, scanY - 22, 0, scanY + 22);
+          scanGrad.addColorStop(0, 'rgba(244, 180, 140, 0)');
+          scanGrad.addColorStop(0.5, `rgba(244, 195, 160, ${0.42 * scanVisibility})`);
+          scanGrad.addColorStop(1, 'rgba(244, 180, 140, 0)');
+          ctx.fillStyle = scanGrad;
+          ctx.fillRect(-scale, scanY - 22, scale * 2, 44);
+
+          ctx.strokeStyle = `rgba(255, 224, 200, ${0.55 * scanVisibility})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(-scale, scanY);
+          ctx.lineTo(scale, scanY);
+          ctx.stroke();
+        }
+
+        const glossT = clamp((p - 0.48) / 0.52, 0, 1);
+        ctx.save();
+        ctx.fillStyle = `rgba(255, 255, 255, ${lerp(0.14, 0.72, glossT)})`;
+        ctx.beginPath();
+        ctx.ellipse(-0.32 * scale, -0.32 * scale, 0.14 * scale, 0.30 * scale, -0.26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${lerp(0.05, 0.85, glossT)})`;
+        ctx.beginPath();
+        ctx.ellipse(-0.36 * scale, -0.46 * scale, 0.045 * scale, 0.08 * scale, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 250, 244, ${lerp(0.08, 0.42, glossT)})`;
+        ctx.beginPath();
+        ctx.ellipse(0.48 * scale, -0.14 * scale, 0.06 * scale, 0.34 * scale, 0.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (glossT > 0.15) {
+          const sweepX = lerp(-1.3, 1.3, ((timeSec * 0.28 + p) % 1)) * scale;
+          const sheen = ctx.createLinearGradient(sweepX - 0.35 * scale, -scale, sweepX + 0.35 * scale, scale);
+          sheen.addColorStop(0, 'rgba(255,255,255,0)');
+          sheen.addColorStop(0.5, `rgba(255,255,255,${0.28 * glossT})`);
+          sheen.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = sheen;
+          ctx.fillRect(-scale, -scale, scale * 2, scale * 2);
+        }
+        ctx.restore();
+
+        ctx.restore();
+
+        traceCrownPath(ctx, scale);
+        ctx.strokeStyle = `rgba(255, 252, 246, ${lerp(0.18, 0.65, p)})`;
+        ctx.lineWidth = lerp(1.0, 2.0, p);
+        ctx.stroke();
+
+        const sparkleFactor = clamp((p - 0.72) / 0.28, 0, 1);
+        if (sparkleFactor > 0.01) {
+          sparkles.forEach((sp) => {
+            const pulse = 0.45 + 0.55 * Math.sin(timeSec * 2.6 + sp.phase);
+            drawSparkle(ctx, sp.x * scale, sp.y * scale, sp.size * (0.65 + 0.35 * pulse), sparkleFactor * pulse * 0.85);
+          });
+        }
+
+        ctx.restore();
+      }
+
+      function computeScrollProgress() {
+        const rect = section.getBoundingClientRect();
+        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+        const passed = clamp(-rect.top, 0, scrollable);
+        return passed / scrollable;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (Date.now() < state.manualOverrideUntil) return;
+        state.toothTargetProgress = computeScrollProgress();
+      }, { passive: true });
+
+      window.addEventListener('resize', resizeCanvas);
+
+      scrubber.addEventListener('input', (e) => {
+        state.manualOverrideUntil = Date.now() + 2500;
+        state.toothTargetProgress = Number(e.target.value) / 100;
+      });
+
+      document.querySelectorAll('.stage-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.dataset.stageTarget);
+          state.manualOverrideUntil = Date.now() + 2500;
+          state.toothTargetProgress = target;
+          const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
+          const targetScrollY = section.offsetTop + scrollable * target;
+          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+        });
+      });
+
+      resizeCanvas();
+      state.toothTargetProgress = computeScrollProgress();
+      state.toothSmoothProgress = state.toothTargetProgress;
+      syncStageUI(state.toothSmoothProgress);
+
+      if (window.__toothRaf) cancelAnimationFrame(window.__toothRaf);
+      function tick(now) {
+        state.toothSmoothProgress += (state.toothTargetProgress - state.toothSmoothProgress) * 0.12;
+        if (Math.abs(state.toothTargetProgress - state.toothSmoothProgress) < 0.0005) {
+          state.toothSmoothProgress = state.toothTargetProgress;
+        }
+        syncStageUI(state.toothSmoothProgress);
+        drawTooth(state.toothSmoothProgress, now * 0.001);
+        window.__toothRaf = requestAnimationFrame(tick);
+      }
+      window.__toothRaf = requestAnimationFrame(tick);
+    }
+
+    function initMobileDockObserver() {
+      const dockLinks = document.querySelectorAll('.dock-link');
+      const ids = ['transformacao', 'procedimentos', 'localizacao'];
+      const sections = ids.map((id) => document.getElementById(id)).filter(Boolean);
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            dockLinks.forEach((link) => {
+              link.classList.toggle('dock-item-active', link.dataset.dockTarget === entry.target.id);
+            });
+          }
+        });
+      }, { rootMargin: '-35% 0px -45% 0px', threshold: 0.01 });
+
+      sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderProcedures() {
+      const container = document.getElementById('proceduresList');
+      container.innerHTML = PROCEDURES.map((p) => `
+        <button
+          type="button"
+          data-proc-id="${p.id}"
+          class="proc-row w-full text-left py-5 sm:py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 group hover:bg-sand/55 px-2 sm:px-3 -mx-2 sm:-mx-3 rounded-xl transition-colors"
+        >
+          <div class="flex items-baseline gap-3.5 sm:gap-6">
+            <span class="font-editorial text-lg sm:text-xl text-burgundy/80 w-6 shrink-0">${p.number}</span>
+            <div>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-ink group-hover:text-burgundy transition-colors">${p.title}</h3>
+              <p class="text-sm text-muted mt-0.5">${p.short}</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-ink group-hover:text-burgundy pl-9 sm:pl-0 shrink-0 transition-colors">
+            <span>Ver detalhes</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-0.5"></i>
+          </span>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.proc-row').forEach((btn) => {
+        btn.addEventListener('click', () => openProcedureModal(btn.dataset.procId));
+      });
+    }
+
+    function openProcedureModal(id) {
+      const proc = PROCEDURES.find((p) => p.id === id);
+      if (!proc) return;
+      state.activeProcedureId = id;
+      document.getElementById('modalStep').textContent = `Procedimento ${proc.number}`;
+      document.getElementById('modalTitle').textContent = proc.title;
+      document.getElementById('modalTagline').textContent = proc.short;
+      document.getElementById('modalDesc').textContent = proc.desc;
+      document.getElementById('modalHow').textContent = proc.how;
+      document.getElementById('modalWhen').textContent = proc.when;
+      document.getElementById('procedureModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProcedureModal() {
+      document.getElementById('procedureModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderGallery() {
+      const container = document.getElementById('galleryGrid');
+      container.innerHTML = GALLERY.map((item, idx) => `
+        <button
+          type="button"
+          data-gallery-idx="${idx}"
+          class="gallery-card snap-center shrink-0 w-[82vw] sm:w-auto group text-left rounded-2xl overflow-hidden border hairline bg-ivory hover:shadow-md transition-all"
+        >
+          <div class="overflow-hidden aspect-[4/3] bg-sand">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+          </div>
+          <div class="p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-2xl text-ink group-hover:text-burgundy transition-colors">${item.title}</h3>
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-muted group-hover:text-burgundy transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs leading-relaxed text-muted">${item.caption}</p>
+          </div>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.gallery-card').forEach((btn) => {
+        btn.addEventListener('click', () => openLightbox(Number(btn.dataset.galleryIdx)));
+      });
+    }
+
+    function openLightbox(idx) {
+      const item = GALLERY[idx];
+      if (!item) return;
+      const img = document.getElementById('lightboxImg');
+      img.src = item.src;
+      img.alt = item.title;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxCaption').textContent = item.caption;
+      document.getElementById('lightboxModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function renderFaqs() {
+      const container = document.getElementById('faqList');
+      container.innerHTML = FAQS.map((item, idx) => {
+        const isOpen = state.openFaqIndex === idx;
+        return `
+          <div class="py-4 sm:py-5">
+            <button
+              type="button"
+              data-faq-idx="${idx}"
+              aria-expanded="${isOpen}"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left group"
+            >
+              <span class="font-editorial text-xl sm:text-2xl text-ink group-hover:text-burgundy transition-colors">${item.q}</span>
+              <span class="w-9 h-9 rounded-full border hairline inline-flex items-center justify-center shrink-0 text-muted group-hover:text-ink transition-transform ${isOpen ? 'rotate-45 bg-ivory' : ''}">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </span>
+            </button>
+            <div class="${isOpen ? 'mt-3' : 'hidden'} pr-8 text-sm leading-relaxed text-muted">
+              ${item.a}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.faq-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.faqIdx);
+          state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+          renderFaqs();
+          if (typeof lucide !== 'undefined') lucide.createIcons();
+        });
+      });
+    }
+
+    function buildWhatsAppMessage() {
+      const note = state.note.trim();
+      let msg = `Olá, Dra. Fernanda! Vim pelo seu site e gostaria de agendar uma consulta.\n• Motivo: ${state.selectedTopic}\n• Melhor turno: ${state.selectedShift}`;
+      if (note) {
+        msg += `\n• Observação: ${note}`;
+      }
+      return msg;
+    }
+
+    function renderWhatsAppBuilder() {
+      const topicContainer = document.getElementById('topicChips');
+      topicContainer.innerHTML = TOPICS.map((t) => `
+        <button
+          type="button"
+          data-topic="${t}"
+          class="topic-chip rounded-full px-3.5 py-2.5 text-xs sm:text-sm border hairline transition-colors ${state.selectedTopic === t ? 'chip-active' : 'bg-ivory text-ink hover:bg-sand'}"
+        >
+          ${t}
+        </button>
+      `).join('');
+
+      topicContainer.querySelectorAll('.topic-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedTopic = btn.dataset.topic;
+          renderWhatsAppBuilder();
+        });
+      });
+
+      const shiftContainer = document.getElementById('shiftChips');
+      shiftContainer.innerHTML = SHIFTS.map((s) => `
+        <button
+          type="button"
+          data-shift="${s}"
+          class="shift-chip rounded-full px-3.5 py-2.5 text-xs sm:text-sm border hairline transition-colors ${state.selectedShift === s ? 'chip-active' : 'bg-ivory text-ink hover:bg-sand'}"
+        >
+          ${s}
+        </button>
+      `).join('');
+
+      shiftContainer.querySelectorAll('.shift-chip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedShift = btn.dataset.shift;
+          renderWhatsAppBuilder();
+        });
+      });
+
+      updateMessagePreview();
+    }
+
+    function updateMessagePreview() {
+      const msg = buildWhatsAppMessage();
+      document.getElementById('messagePreview').textContent = msg;
+      const url = `https://wa.me/5582999206300?text=${encodeURIComponent(msg)}`;
+      document.getElementById('whatsappSendBtn').setAttribute('href', url);
+    }
+
+    function initMap() {
+      if (typeof L === 'undefined') return;
+      const lat = -9.650762;
+      const lng = -35.733034;
+      const map = L.map('clinicMap', {
+        center: [lat, lng],
+        zoom: 16,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      }).addTo(map);
+
+      const pinIcon = L.divIcon({
+        className: 'custom-pin-wrapper',
+        html: '<div class="custom-pin"></div>',
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -34]
+      });
+
+      const marker = L.marker([lat, lng], { icon: pinIcon }).addTo(map);
+      marker.bindPopup(`
+        <div style="font-family: Inter, sans-serif; min-width: 190px;">
+          <strong style="color:#1C1917; font-size:13px;">Dra. Fernanda Aranda</strong><br/>
+          <span style="color:#5E5650; font-size:12px;">Centenário Office — Av. Fernandes Lima, 8<br/>Farol, Maceió - AL</span>
+        </div>
+      `).openPopup();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProcedures();
+      renderGallery();
+      renderFaqs();
+      renderWhatsAppBuilder();
+      initMap();
+      initToothTheater();
+      initMobileDockObserver();
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Modal controls
+      document.getElementById('closeModalBtn').addEventListener('click', closeProcedureModal);
+      document.getElementById('procedureModal').addEventListener('click', (e) => {
+        if (e.target.id === 'procedureModal') closeProcedureModal();
+      });
+      document.getElementById('modalScheduleBtn').addEventListener('click', () => {
+        const proc = PROCEDURES.find((p) => p.id === state.activeProcedureId);
+        if (proc) {
+          state.selectedTopic = proc.topicLabel;
+          renderWhatsAppBuilder();
+        }
+        closeProcedureModal();
+        const contactSection = document.getElementById('contato');
+        if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Direct CTA from Instagram case card
+      const caseBtn = document.getElementById('scheduleCleaningFromCaseBtn');
+      if (caseBtn) {
+        caseBtn.addEventListener('click', () => {
+          state.selectedTopic = 'Prevenção e limpeza';
+          renderWhatsAppBuilder();
+          const contactSection = document.getElementById('contato');
+          if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+
+      // Lightbox controls
+      document.getElementById('closeLightboxBtn').addEventListener('click', closeLightbox);
+      document.getElementById('lightboxModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lightboxModal') closeLightbox();
+      });
+
+      // Escape key closes modals
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeProcedureModal();
+          closeLightbox();
+        }
+      });
+
+      // Note input
+      document.getElementById('patientNote').addEventListener('input', (e) => {
+        state.note = e.target.value;
+        updateMessagePreview();
+      });
+
+      // Copy buttons
+      document.getElementById('copyMsgBtn').addEventListener('click', () => {
+        copyText(buildWhatsAppMessage(), 'Mensagem copiada!');
+      });
+      document.getElementById('copyAddressBtn').addEventListener('click', () => {
+        copyText('Centenário Office — Av. Fernandes Lima, 8, Farol, Maceió - AL, CEP 57051-000', 'Endereço copiado!');
+      });
+    });
+  </script>
+</body>
+</html>
