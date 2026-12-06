@@ -1012,6 +1012,8 @@
       if (!canvas || !section) return;
 
       const ctx = canvas.getContext('2d');
+      const stickyEl = section.querySelector('.sticky') || section;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let width = 320;
       let height = 320;
 
@@ -1123,11 +1125,12 @@
       function drawTooth(p, timeSec) {
         ctx.clearRect(0, 0, width, height);
 
+        const sway = reduceMotion ? 0 : 1;
         const cx = width / 2;
-        const cy = height / 2 + Math.sin(timeSec * 1.4) * 3.5;
+        const cy = height / 2 - 4 + Math.sin(timeSec * 1.4) * 3 * sway;
         const scale = Math.min(width, height) * 0.43;
 
-        const rot = lerp(-0.08, 0.04, p) + Math.sin(timeSec * 0.9) * 0.012;
+        const rot = lerp(-0.08, 0.04, p) + Math.sin(timeSec * 0.9) * 0.012 * sway;
         const zoom = lerp(0.95, 1.04, p);
 
         // Floor shadow
@@ -1292,50 +1295,69 @@
         ctx.restore();
       }
 
-      function computeScrollProgress() {
-        const rect = section.getBoundingClientRect();
-        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-        const passed = clamp(-rect.top, 0, scrollable);
-        return passed / scrollable;
+      function stickyTopOffset() {
+        const t = parseFloat(window.getComputedStyle(stickyEl).top);
+        return Number.isFinite(t) ? t : 0;
       }
 
-      window.addEventListener('scroll', () => {
-        if (Date.now() < state.manualOverrideUntil) return;
-        state.toothTargetProgress = computeScrollProgress();
-      }, { passive: true });
+      function pinnedDistance() {
+        return Math.max(1, section.offsetHeight - stickyEl.offsetHeight);
+      }
 
-      window.addEventListener('resize', resizeCanvas);
+      function computeScrollProgress() {
+        const rect = section.getBoundingClientRect();
+        return clamp((stickyTopOffset() - rect.top) / pinnedDistance(), 0, 1);
+      }
+
+      function scrollYForProgress(p) {
+        const sectionTop = section.getBoundingClientRect().top + window.scrollY;
+        return sectionTop - stickyTopOffset() + pinnedDistance() * clamp(p, 0, 1);
+      }
+
+      function syncTargetFromScroll() {
+        state.toothTargetProgress = computeScrollProgress();
+      }
+
+      window.addEventListener('scroll', syncTargetFromScroll, { passive: true });
+      window.addEventListener('resize', () => { resizeCanvas(); syncTargetFromScroll(); });
 
       scrubber.addEventListener('input', (e) => {
-        state.manualOverrideUntil = Date.now() + 2500;
-        state.toothTargetProgress = Number(e.target.value) / 100;
+        window.scrollTo({ top: scrollYForProgress(Number(e.target.value) / 100), behavior: 'auto' });
       });
 
       document.querySelectorAll('.stage-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const target = Number(btn.dataset.stageTarget);
-          state.manualOverrideUntil = Date.now() + 2500;
-          state.toothTargetProgress = target;
-          const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
-          const targetScrollY = section.offsetTop + scrollable * target;
-          window.scrollTo({ top: targetScrollY, behavior: 'smooth' });
+          window.scrollTo({ top: scrollYForProgress(Number(btn.dataset.stageTarget)), behavior: 'smooth' });
         });
       });
 
       resizeCanvas();
-      state.toothTargetProgress = computeScrollProgress();
+      syncTargetFromScroll();
       state.toothSmoothProgress = state.toothTargetProgress;
       syncStageUI(state.toothSmoothProgress);
 
+      let onScreen = true;
+      if ('IntersectionObserver' in window) {
+        const visibilityTracker = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => { onScreen = entry.isIntersecting; });
+        }, { rootMargin: '160px 0px' });
+        visibilityTracker.observe(section);
+      }
+
       if (window.__toothRaf) cancelAnimationFrame(window.__toothRaf);
+      let lastFrame = 0;
       function tick(now) {
-        state.toothSmoothProgress += (state.toothTargetProgress - state.toothSmoothProgress) * 0.12;
-        if (Math.abs(state.toothTargetProgress - state.toothSmoothProgress) < 0.0005) {
+        window.__toothRaf = requestAnimationFrame(tick);
+        if (!onScreen || document.visibilityState === 'hidden') { lastFrame = now; return; }
+        const dt = lastFrame ? Math.min(0.05, (now - lastFrame) / 1000) : 1 / 60;
+        lastFrame = now;
+        const ease = reduceMotion ? 1 : 1 - Math.exp(-dt / 0.10);
+        state.toothSmoothProgress += (state.toothTargetProgress - state.toothSmoothProgress) * ease;
+        if (Math.abs(state.toothTargetProgress - state.toothSmoothProgress) < 0.0004) {
           state.toothSmoothProgress = state.toothTargetProgress;
         }
         syncStageUI(state.toothSmoothProgress);
         drawTooth(state.toothSmoothProgress, now * 0.001);
-        window.__toothRaf = requestAnimationFrame(tick);
       }
       window.__toothRaf = requestAnimationFrame(tick);
     }
